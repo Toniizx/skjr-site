@@ -65,9 +65,10 @@ export const stats = [
 // Foto real da equipe (seção Sobre e página "Faça parte"). Paisagem, ex.: 3:2.
 export const teamPhoto = 'assets/img/equipe/equipe-skjr.webp';
 
-// Ensaio individual (14/11/2026). Fotos sem nome ainda: depois de identificar,
-// coloque `photo` no membro correspondente em `team` (mais abaixo).
-export const portraits = [2, 13, 24, 45, 60, 77, 92, 110, 120, 134, 150, 180, 194, 211, 221, 241, 263, 280, 295, 308, 322, 333]
+// Ensaio individual (14/11/2026, pasta "26-11-14 Skema" no Drive): 33 pessoas,
+// na ordem da pasta. Um número = a foto escolhida dessa pessoa (Skema-N.jpg).
+export const portraits = [2, 13, 24, 45, 60, 77, 92, 110, 120, 134, 150, 180, 194, 211, 221, 241, 263, 280, 295, 308, 322, 333,
+  345, 357, 364, 377, 390, 404, 418, 431, 444, 457, 471]
   .map(n => `assets/img/equipe/ensaio/ensaio-${String(n).padStart(3, '0')}.jpg`);
 
 // -----------------------------------------------------------------------------
@@ -440,7 +441,7 @@ export const team = [
   m('Anna Clara Baía', ['marketing']),
   m('Maurício', ['marketing']),
   m('Marina Benício', ['marketing']),
-  m('Pérola', ['marketing']),
+  m('Pérola Patati', ['marketing']),
   m('Laura Ataíde', ['marketing']),
   m('Ana Victoria Manini', ['marketing']),
   m('Catarina Assis', ['marketing']),
@@ -453,6 +454,23 @@ export const team = [
   m('Marina Jaber', ['rh']),
   m('Felipe Santos', ['rh']),
 ];
+
+// Foto de cada pessoa: número da foto no ensaio (Skema-N.jpg).
+// Identificação feita pela equipe, na ordem da pasta (pessoas 1 a 33).
+// Sem nome ainda: pessoa 12 (foto 180), pessoa 18 (foto 280) e pessoa 30 (foto 431).
+const PHOTO = {
+  'Ana Victoria Manini': 2, 'Gabriella Micelli': 13, 'Letícia Laguardia': 24, 'Beatriz Andrade': 45,
+  'Luiza Neves': 60, 'Sophia Tavares': 77, 'Pérola Patati': 92, 'Laura Ataíde': 110, 'Vitória Assis': 120,
+  'Marina Benício': 134, 'Clara Scheffer': 150, 'Karina Rigamonte': 194, 'Catarina Assis': 211,
+  'Rebeca Ferreira': 221, 'Catarina Quintão': 241, 'Sol Lucas': 263, 'Ana Júlia Lacerda': 295,
+  'Mariana Matta': 308, 'Daniel Nascimento': 322, 'André Cabral': 333, 'Vitor Azevedo': 345,
+  'Maurício': 357, 'Murilo Stock': 364, 'Gustavo Mattar': 377, 'Pedro Donato': 390,
+  'Antônio Neto': 404,   // identificado como "Antonio Nogueira"
+  'Fernando Silveira': 418, 'Ricardo Pinto': 444, 'Felipe Santos': 457, 'Luan Moreira': 471,
+};
+for (const p of team) {
+  if (PHOTO[p.name]) p.photo = `assets/img/equipe/ensaio/ensaio-${String(PHOTO[p.name]).padStart(3, '0')}.jpg`;
+}
 
 export const areas = L(
   'Administração, Projetos, Comercial, Marketing, Inovação, Financeiro e RH',

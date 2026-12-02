@@ -407,6 +407,8 @@ img.person__ph { padding: 0; }
 /* equipe: card sem foto fica quadrado e compacto; com foto, retrato 4:5 */
 .people__list--team { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 24px 14px; }
 .people__list--team div.person__ph { aspect-ratio: 1 / 1; max-width: none; font: 300 1.875rem/1 var(--serif); padding: 12px; }
+.people__list--team img.person__ph { aspect-ratio: 1 / 1; max-width: none; height: auto; object-fit: cover; object-position: 50% 12%; background: var(--line-soft); transition: transform .5s var(--ease), filter .4s; filter: saturate(.95); }
+.people__list--team .person:hover img.person__ph { transform: translateY(-3px); filter: none; }
 .people__list--team .person__name { font-size: .9375rem; margin-top: 10px; }
 .people__list--team .person__role { font-size: .8125rem; }
 
