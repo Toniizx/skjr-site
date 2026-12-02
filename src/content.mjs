@@ -57,7 +57,7 @@ export const values = [
 // -----------------------------------------------------------------------------
 export const stats = [
   { ilustrativo: true, value: L('00', '00', '00'), label: L('projetos entregues', 'projects delivered', 'projets livrés') },
-  { value: L('38', '38', '38'), label: L('consultores no time', 'consultants on the team', 'consultants dans l’équipe') },
+  { value: L('36', '36', '36'), label: L('consultores no time', 'consultants on the team', 'consultants dans l’équipe') },
   { value: L('9,0', '9.0', '9,0'), label: L('NPS dos nossos clientes', 'NPS from our clients', 'NPS de nos clients') },
   { value: L('9', '9', '9'), label: L('campi da rede SKEMA em 5 continentes', 'SKEMA campuses on 5 continents', 'campus du réseau SKEMA sur 5 continents') },
 ];
@@ -436,12 +436,10 @@ export const team = [
   m('Sophia Tavares', ['projetos']),
   m('Luiza Neves', ['projetos']),
   m('André Gustavo', ['projetos']),
-  m('Arthur Menezes', ['marketing']),
   m('Elise Marty', ['marketing']),
-  m('Anna Clara Baía', ['marketing']),
   m('Maurício', ['marketing']),
   m('Marina Benício', ['marketing']),
-  m('Pérola Patati', ['marketing']),
+  m('Pérola Silva', ['marketing']),
   m('Laura Ataíde', ['marketing']),
   m('Ana Victoria Manini', ['marketing']),
   m('Catarina Assis', ['marketing']),
@@ -460,7 +458,7 @@ export const team = [
 // Sem nome ainda: pessoa 12 (foto 180), pessoa 18 (foto 280) e pessoa 30 (foto 431).
 const PHOTO = {
   'Ana Victoria Manini': 2, 'Gabriella Micelli': 13, 'Letícia Laguardia': 24, 'Beatriz Andrade': 45,
-  'Luiza Neves': 60, 'Sophia Tavares': 77, 'Pérola Patati': 92, 'Laura Ataíde': 110, 'Vitória Assis': 120,
+  'Luiza Neves': 60, 'Sophia Tavares': 77, 'Pérola Silva': 92, 'Laura Ataíde': 110, 'Vitória Assis': 120,
   'Marina Benício': 134, 'Clara Scheffer': 150, 'Karina Rigamonte': 194, 'Catarina Assis': 211,
   'Rebeca Ferreira': 221, 'Catarina Quintão': 241, 'Sol Lucas': 263, 'Ana Júlia Lacerda': 295,
   'Mariana Matta': 308, 'Daniel Nascimento': 322, 'André Cabral': 333, 'Vitor Azevedo': 345,

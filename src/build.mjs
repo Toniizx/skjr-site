@@ -429,7 +429,7 @@ ${cases.length ? `<section class="sec sec--white" id="cases">
           <p class="area-info__text" data-area-text>${t(C.departments[0].text)}</p>
         </div>
         ${team.length ? `<ul class="people__list people__list--team" data-team-list>
-          ${[...team].sort((a, b) => !!b.photo - !!a.photo).map(m => {
+          ${[...team].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')).map(m => {
             const areas = m.areas || [m.area];
             const role = m.role ? t(m.role) : areas.map(a => t(C.departments.find(d => d.id === a).name)).join(' · ');
             const name = typeof m.name === 'string' ? m.name : t(m.name);
