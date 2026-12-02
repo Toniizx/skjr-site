@@ -422,12 +422,11 @@ ${cases.length ? `<section class="sec sec--white" id="cases">
       <div class="people__group people__group--team" data-team>
         <h3 class="people__h">${t('Equipe', 'Team', 'Équipe')}</h3>
         <div class="areas" role="group" aria-label="${t('Filtrar a equipe por área', 'Filter the team by area', 'Filtrer l’équipe par pôle')}" data-areas hidden>
-          <button type="button" class="area-btn" data-area="all" aria-pressed="true">${t('Todas as áreas', 'All areas', 'Tous les pôles')}</button>
-          ${C.departments.map(d => `<button type="button" class="area-btn" data-area="${d.id}" aria-pressed="false">${t(d.name)}</button>`).join('\n          ')}
+          ${C.departments.map((d, i) => `<button type="button" class="area-btn" data-area="${d.id}" aria-pressed="${i ? 'false' : 'true'}">${t(d.name)}</button>`).join('\n          ')}
         </div>
         <div class="area-info" aria-live="polite">
-          <p class="area-info__name" data-area-name>${t('Sete áreas, uma entrega', 'Seven areas, one delivery', 'Sept pôles, une livraison')}</p>
-          <p class="area-info__text" data-area-text>${t('Cada projeto passa por várias áreas da SKJR:', 'Every project goes through several SKJR areas:', 'Chaque projet passe par plusieurs pôles de SKJR :')} ${t(C.areas)}.</p>
+          <p class="area-info__name" data-area-name>${t(C.departments[0].name)}</p>
+          <p class="area-info__text" data-area-text>${t(C.departments[0].text)}</p>
         </div>
         ${team.length ? `<ul class="people__list people__list--team" data-team-list>
           ${team.map(m => {
@@ -443,9 +442,6 @@ ${cases.length ? `<section class="sec sec--white" id="cases">
       </div>
     </div>
   </div>
-  ${C.portraits.length ? `<div class="faces" aria-label="${t('Ensaio da equipe, novembro de 2026', 'Team photo shoot, November 2026', 'Séance photo de l’équipe, novembre 2026')}" role="img">
-    <div class="faces__track">${[0, 1].map(k => `<div class="faces__set"${k ? ' aria-hidden="true"' : ''}>${C.portraits.map(p => `<img src="${x.rel(p)}" alt="" loading="lazy" decoding="async" width="800" height="1200">`).join('')}</div>`).join('')}</div>
-  </div>` : ''}
 </section>
 
 ${testimonials.length ? `<section class="sec" id="depoimentos">
@@ -693,11 +689,7 @@ function pageData(x) {
     },
   };
   if (key === 'home') {
-    data.areas = {
-      all: { name: t('Sete áreas, uma entrega', 'Seven areas, one delivery', 'Sept pôles, une livraison'),
-        text: `${t('Cada projeto passa por várias áreas da SKJR:', 'Every project goes through several SKJR areas:', 'Chaque projet passe par plusieurs pôles de SKJR :')} ${t(C.areas)}.` },
-      ...Object.fromEntries(C.departments.map(d => [d.id, { name: t(d.name), text: t(d.text) }])),
-    };
+    data.areas = Object.fromEntries(C.departments.map(d => [d.id, { name: t(d.name), text: t(d.text) }]));
     data.diag = {
       sizes: Object.fromEntries(C.diag.sizes.map(s => [s.id, { label: t(s.label), note: t(s.note) }])),
       challenges: Object.fromEntries(C.diag.challenges.map(c => [c.id, { label: t(c.label), service: c.service }])),

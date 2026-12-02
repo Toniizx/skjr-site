@@ -202,17 +202,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .stats__h { margin-top: clamp(56px, 7vw, 104px); font: 700 .8125rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt); }
 .stats__h + .stats { margin-top: 16px; }
 
-/* ensaio da equipe: faixa de retratos em movimento lento */
-.faces { margin-top: clamp(56px, 7vw, 96px); overflow: hidden; }
-.faces__track { display: flex; width: max-content; animation: marquee 90s linear infinite; }
-.faces:hover .faces__track { animation-play-state: paused; }
-.faces__set { display: flex; gap: 10px; padding-right: 10px; }
-.faces img { width: clamp(140px, 14vw, 200px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 16%; border-radius: 2px; background: var(--line-soft); filter: saturate(.9); transition: filter .4s, transform .5s var(--ease); }
-.faces img:hover { filter: none; transform: translateY(-4px); }
 /* foto da equipe: a moldura abre ao entrar na tela e a imagem desacelera (parallax) */
 .photo { position: relative; margin-top: clamp(40px, 5vw, 72px); }
-.photo__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: #2a2b2f; }
-.photo__frame img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 55%; will-change: transform; }
+.photo__frame { position: relative; aspect-ratio: 1294 / 863; overflow: hidden; border-radius: 2px; background: #2a2b2f; }
+.photo__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo__cap {
   position: absolute; left: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px); z-index: 1;
   display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; background: var(--white); color: var(--ink);
@@ -633,7 +626,6 @@ img.person__ph { padding: 0; }
   .about__title, .about__lead { grid-column: 1 / -1; }
   .mvv { grid-template-columns: 1fr; }
   .about__photo--slot { aspect-ratio: 16 / 9; }
-  .photo__frame { aspect-ratio: 4 / 3; }
   .stat { padding-bottom: 28px; }
   .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -677,6 +669,8 @@ img.person__ph { padding: 0; }
   .areas::-webkit-scrollbar { display: none; }
   .depts { grid-template-columns: 1fr; }
   .net__list { grid-template-columns: 1fr; }
+  .people__list--team { grid-template-columns: repeat(3, 1fr); gap: 20px 10px; }
+  .people__list--team div.person__ph { font-size: 1.375rem; padding: 8px; }
   .doors { grid-template-columns: 1fr; }
   .door { min-height: 260px; }
   .map__name { display: none; }
@@ -705,8 +699,7 @@ img.person__ph { padding: 0; }
   .js .photo .photo__frame { clip-path: none; opacity: 0; transition: opacity 1.4s var(--ease); }
   .js .photo.is-in .photo__frame { opacity: 1; }
   .js .photo .photo__cap { transform: none; }
-  .marquee__track, .faces__track { animation: none; }
-  .faces { overflow-x: auto; }
+  .marquee__track { animation: none; }
   .js .panel { overflow-x: auto; }
   .map__comet { display: none; }
   .map__pin.is-on .map__ring { animation: none; opacity: 1; }

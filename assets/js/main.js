@@ -139,7 +139,6 @@
   }
 
   /* ------------------------- efeitos ligados à rolagem (um laço só) -- */
-  const photos = $$('[data-photo] img');
   const stepLists = $$('.steps');
   const man = $('[data-manifesto]');
   const manWords = man ? $$('.w', man) : [];
@@ -163,14 +162,6 @@
     lastY = y;
 
     pan();
-
-    // foto da equipe: a imagem anda mais devagar que a página
-    if (!reduce) photos.forEach(img => {
-      const r = img.parentElement.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
-      img.style.transform = `translate3d(0, ${(p * -6).toFixed(2)}%, 0)`;
-    });
 
     // método: a linha avança passo a passo
     stepLists.forEach(list => {
@@ -297,7 +288,7 @@
       btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === id)));
       nameEl.textContent = a.name;
       textEl.textContent = a.text;
-      people.forEach(p => { p.hidden = !(id === 'all' || p.dataset.area.split(' ').includes(id)); p.classList.remove('is-enter'); });
+      people.forEach(p => { p.hidden = !p.dataset.area.split(' ').includes(id); p.classList.remove('is-enter'); });
       info.classList.remove('is-new');
       info.offsetHeight; // reflow: reinicia a animação
       info.classList.add('is-new');
@@ -308,6 +299,9 @@
       }
     };
     btns.forEach(b => b.addEventListener('click', () => show(b.dataset.area, b)));
+    // a equipe abre numa área (a primeira), nunca com todo mundo de uma vez
+    const first = btns.find(b => b.getAttribute('aria-pressed') === 'true') || btns[0];
+    people.forEach(p => { p.hidden = !p.dataset.area.split(' ').includes(first.dataset.area); });
   }
 
   /* ------------------------------------------------- mini-diagnóstico -- */
