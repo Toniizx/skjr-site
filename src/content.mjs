@@ -13,36 +13,62 @@
 export const L = (pt, en, fr) => ({ pt, en, fr });
 
 // -----------------------------------------------------------------------------
-//  Dados gerais e contatos  (os três contatos abaixo são provisórios: trocar)
+//  Dados gerais e contatos (fonte: "SKEMA Consultoria Jr — tudo o que sabemos")
 // -----------------------------------------------------------------------------
 export const site = {
   name: 'SKEMA Consultoria Júnior',
   short: 'SKJR',
-  url: '',                                   // ex.: 'https://www.skjr.com.br' (sem barra no final)
-  email: 'contato@seudominio.com.br',        // TROCAR
-  whatsapp: '5531999999999',                 // TROCAR — só números, com 55 + DDD
-  instagram: 'https://www.instagram.com/',   // TROCAR — link do perfil
-  instagramHandle: '@perfil.da.skjr',        // TROCAR
-  linkedin: '',                              // opcional — link da página
+  url: '',                                   // ex.: 'https://skemaconsultoriajr.com' (sem barra no final)
+  email: 'skemaconsultoriajr@gmail.com',
+  whatsapp: '5531982236684',                 // só números, com 55 + DDD
+  whatsappLabel: '(31) 98223-6684',
+  instagram: 'https://www.instagram.com/skemaconsultoriajr/',
+  instagramHandle: '@skemaconsultoriajr',
+  linkedin: '',                              // link da página "SKEMA Consultoria Júnior" no LinkedIn (falta o endereço)
+  address: 'Av. do Contorno, 5456, Savassi, Belo Horizonte, MG',
   formEndpoint: '',                          // opcional — URL que recebe o formulário (Formspree, Basin, etc.)
-  contatosProvisorios: true,                 // mude para false depois de trocar os contatos acima
+  contatosProvisorios: false,
   year: 2026,
 };
 
 // -----------------------------------------------------------------------------
-//  Números — a faixa segue o benchmarking: projetos entregues, NPS, membros e
-//  rede SKEMA. Números fixos, sem contador animado. O de projetos é ilustrativo:
-//  troque pelo número oficial (Financeiro + RH) e apague `ilustrativo`.
+//  Missão, visão e valores
+// -----------------------------------------------------------------------------
+export const mission = L(
+  'Formamos líderes globais por meio de projetos de consultoria que unem excelência técnica, mentalidade internacional e impacto local.',
+  'We develop global leaders through consulting projects that combine technical excellence, an international mindset and local impact.',
+  'Nous formons des leaders internationaux grâce à des projets de conseil qui allient excellence technique, ouverture internationale et impact local.');
+export const vision = L(
+  'Desenvolver jovens que se destacam no mercado pela capacidade de gerar valor real, com projetos de padrão internacional e execução de excelência.',
+  'To develop young people who stand out for their ability to create real value, through projects of international standard and excellent execution.',
+  'Former des jeunes qui se distinguent par leur capacité à créer une vraie valeur, grâce à des projets de niveau international et une exécution exemplaire.');
+export const values = [
+  L('Comunicação', 'Communication', 'Communication'),
+  L('Confiança', 'Trust', 'Confiance'),
+  L('Colaboração', 'Collaboration', 'Collaboration'),
+  L('Comprometimento', 'Commitment', 'Engagement'),
+  L('Conhecimento', 'Knowledge', 'Connaissance'),
+];
+
+// -----------------------------------------------------------------------------
+//  Nosso impacto. Números fixos, sem contador animado. O de projetos é
+//  ilustrativo: troque pelo oficial (Financeiro + RH) e apague `ilustrativo`.
+//  "Consultores" = membros da planilha de setores 26.2.
 // -----------------------------------------------------------------------------
 export const stats = [
   { ilustrativo: true, value: L('00', '00', '00'), label: L('projetos entregues', 'projects delivered', 'projets livrés') },
+  { value: L('38', '38', '38'), label: L('consultores no time', 'consultants on the team', 'consultants dans l’équipe') },
   { value: L('9,0', '9.0', '9,0'), label: L('NPS dos nossos clientes', 'NPS from our clients', 'NPS de nos clients') },
-  { value: L('+40', '40+', '+40'), label: L('estudantes impactados', 'students impacted', 'étudiants impactés') },
-  { value: L('6', '6', '6'), label: L('antenas da rede SKEMA em 4 continentes', 'SKEMA network branches on 4 continents', 'antennes du réseau SKEMA sur 4 continents') },
+  { value: L('9', '9', '9'), label: L('campi da rede SKEMA em 5 continentes', 'SKEMA campuses on 5 continents', 'campus du réseau SKEMA sur 5 continents') },
 ];
 
 // Foto real da equipe (seção Sobre e página "Faça parte"). Paisagem, ex.: 3:2.
 export const teamPhoto = 'assets/img/equipe/equipe-skjr.webp';
+
+// Ensaio individual (14/11/2026). Fotos sem nome ainda: depois de identificar,
+// coloque `photo` no membro correspondente em `team` (mais abaixo).
+export const portraits = [2, 13, 24, 45, 60, 77, 92, 110, 120, 134, 150, 180, 194, 211, 221, 241, 263, 280, 295, 308, 322, 333]
+  .map(n => `assets/img/equipe/ensaio/ensaio-${String(n).padStart(3, '0')}.jpg`);
 
 // -----------------------------------------------------------------------------
 //  Clientes (logos). Deixe vazio até ter autorização.
@@ -51,19 +77,19 @@ export const teamPhoto = 'assets/img/equipe/equipe-skjr.webp';
 export const clients = [];
 
 // -----------------------------------------------------------------------------
-//  Serviços
+//  Serviços, agrupados nas três áreas de atuação: Estratégia, Marketing e Dados
 // -----------------------------------------------------------------------------
 export const pillars = {
-  research: L('Pesquisa', 'Research', 'Études'),
   strategy: L('Estratégia', 'Strategy', 'Stratégie'),
   marketing: L('Marketing', 'Marketing', 'Marketing'),
+  data: L('Dados', 'Data', 'Données'),
 };
 
 // `prazo` é uma estimativa a validar com a área de Projetos.
 export const services = [
   {
     id: 'pesquisa',
-    pillar: 'research',
+    pillar: 'data',
     slug: L('pesquisa-de-mercado', 'market-research', 'etude-de-marche'),
     name: L('Pesquisa de mercado', 'Market research', 'Étude de marché'),
     outcome: L(
@@ -90,7 +116,7 @@ export const services = [
   },
   {
     id: 'cliente-oculto',
-    pillar: 'research',
+    pillar: 'data',
     slug: L('cliente-oculto', 'mystery-shopping', 'client-mystere'),
     name: L('Cliente oculto', 'Mystery shopping', 'Client mystère'),
     outcome: L(
@@ -310,25 +336,32 @@ export const diag = {
 };
 
 // -----------------------------------------------------------------------------
-//  Rede SKEMA Conseil
+//  Rede de campi SKEMA (fonte: "tudo o que sabemos"). Belo Horizonte é a base.
 // -----------------------------------------------------------------------------
 export const manifesto = L(
-  'Trabalhamos daqui, de Belo Horizonte, perto de quem conhece o mercado mineiro pelo nome. E pensamos com a SKEMA Conseil, nascida na França em 1969 e hoje presente em seis antenas e quatro continentes. Working local, thinking global.',
-  'We work from here, in Belo Horizonte, close to the people who know the Minas Gerais market by name. And we think with SKEMA Conseil, born in France in 1969 and now present in six branches on four continents. Working local, thinking global.',
-  'Nous travaillons d’ici, à Belo Horizonte, au plus près de ceux qui connaissent le marché du Minas Gerais par son nom. Et nous pensons avec SKEMA Conseil, née en France en 1969 et aujourd’hui présente dans six antennes sur quatre continents. Working local, thinking global.');
+  'Trabalhamos daqui, de Belo Horizonte, perto de quem conhece o mercado mineiro pelo nome. E pensamos com uma rede de nove campi da SKEMA em cinco continentes, de Raleigh a Suzhou. Working local. Thinking global.',
+  'We work from here, in Belo Horizonte, close to the people who know the Minas Gerais market by name. And we think with a network of nine SKEMA campuses on five continents, from Raleigh to Suzhou. Working local. Thinking global.',
+  'Nous travaillons d’ici, à Belo Horizonte, au plus près de ceux qui connaissent le marché du Minas Gerais par son nom. Et nous pensons avec un réseau de neuf campus SKEMA sur cinq continents, de Raleigh à Suzhou. Working local. Thinking global.');
 
 const FR = L('França', 'France', 'France');
 const EU = L('Europa', 'Europe', 'Europe');
+const CN = L('China', 'China', 'Chine');
+const AS = L('Ásia', 'Asia', 'Asie');
+// label: [dx, dy, alinhamento] do nome da cidade no mapa
 export const antennas = [
   { id: 'bh', home: true, city: L('Belo Horizonte', 'Belo Horizonte', 'Belo Horizonte'), country: L('Brasil', 'Brazil', 'Brésil'),
     continent: L('América do Sul', 'South America', 'Amérique du Sud'), tz: 'America/Sao_Paulo', lon: -43.94, lat: -19.92, label: [14, 5, 'start'] },
-  { id: 'lille', city: L('Lille', 'Lille', 'Lille'), country: FR, continent: EU, tz: 'Europe/Paris', lon: 3.06, lat: 50.63, label: [12, -8, 'start'] },
-  { id: 'paris', city: L('Paris', 'Paris', 'Paris'), country: FR, continent: EU, tz: 'Europe/Paris', lon: 2.35, lat: 48.86, label: [-12, 6, 'end'] },
-  { id: 'nice', city: L('Nice', 'Nice', 'Nice'), country: FR, continent: EU, tz: 'Europe/Paris', lon: 7.26, lat: 43.70, label: [13, 6, 'start'] },
   { id: 'raleigh', city: L('Raleigh', 'Raleigh', 'Raleigh'), country: L('Estados Unidos', 'United States', 'États-Unis'),
-    continent: L('América do Norte', 'North America', 'Amérique du Nord'), tz: 'America/New_York', lon: -78.64, lat: 35.78, label: [-13, 5, 'end'] },
+    continent: L('América do Norte', 'North America', 'Amérique du Nord'), tz: 'America/New_York', lon: -78.64, lat: 35.78, label: [-12, 5, 'end'] },
+  { id: 'lille', city: L('Lille', 'Lille', 'Lille'), country: FR, continent: EU, tz: 'Europe/Paris', lon: 3.06, lat: 50.63, label: [10, -9, 'start'] },
+  { id: 'paris', city: L('Grand Paris', 'Grand Paris', 'Grand Paris'), place: 'Suresnes', country: FR, continent: EU, tz: 'Europe/Paris', lon: 2.22, lat: 48.87, label: [-11, 4, 'end'] },
+  { id: 'sophia', city: L('Sophia Antipolis', 'Sophia Antipolis', 'Sophia Antipolis'), country: FR, continent: EU, tz: 'Europe/Paris', lon: 7.05, lat: 43.62, label: [10, 12, 'start'] },
   { id: 'dubai', city: L('Dubai', 'Dubai', 'Dubaï'), country: L('Emirados Árabes Unidos', 'United Arab Emirates', 'Émirats arabes unis'),
-    continent: L('Ásia', 'Asia', 'Asie'), tz: 'Asia/Dubai', lon: 55.27, lat: 25.20, label: [13, 5, 'start'] },
+    continent: AS, tz: 'Asia/Dubai', lon: 55.27, lat: 25.20, label: [-11, 12, 'end'] },
+  { id: 'nanjing', city: L('Nanjing', 'Nanjing', 'Nankin'), country: CN, continent: AS, tz: 'Asia/Shanghai', lon: 118.80, lat: 32.06, label: [-10, -8, 'end'] },
+  { id: 'suzhou', city: L('Suzhou', 'Suzhou', 'Suzhou'), country: CN, continent: AS, tz: 'Asia/Shanghai', lon: 120.62, lat: 31.30, label: [10, 12, 'start'] },
+  { id: 'stellenbosch', city: L('Stellenbosch', 'Stellenbosch', 'Stellenbosch'), country: L('África do Sul', 'South Africa', 'Afrique du Sud'),
+    continent: L('África', 'Africa', 'Afrique'), tz: 'Africa/Johannesburg', lon: 18.86, lat: -33.93, label: [12, 5, 'start'] },
 ];
 
 // -----------------------------------------------------------------------------
@@ -344,9 +377,9 @@ export const mentors = [
 // Áreas da SKJR. O texto de cada uma aparece quando o visitante a seleciona.
 export const departments = [
   { id: 'adm', name: L('Administração', 'Administration', 'Administration'),
-    text: L('Coordena a empresa como um todo: planejamento, metas e a relação com a SKEMA Conseil e a SKEMA Business School.',
-            'Runs the company as a whole: planning, targets and the relationship with SKEMA Conseil and SKEMA Business School.',
-            'Pilote l’entreprise dans son ensemble : planification, objectifs et relation avec SKEMA Conseil et SKEMA Business School.') },
+    text: L('Presidência, vice-presidência e administrativo. Coordena a empresa como um todo: planejamento, metas e a relação com a SKEMA Business School.',
+            'Presidency, vice-presidency and administration. Runs the company as a whole: planning, targets and the relationship with SKEMA Business School.',
+            'Présidence, vice-présidence et administration. Pilote l’entreprise dans son ensemble : planification, objectifs et relation avec SKEMA Business School.') },
   { id: 'projetos', name: L('Projetos', 'Projects', 'Projets'),
     text: L('Conduz os projetos dos clientes, do diagnóstico à entrega, com a mentoria dos professores.',
             'Runs client projects from diagnosis to delivery, with faculty mentoring.',
@@ -373,20 +406,52 @@ export const departments = [
             'Pilote le recrutement, les formations et la culture d’équipe.') },
 ];
 
-// Membros. `area` é o id de uma área acima. Troque os ilustrativos pelos reais
-// (nome, cargo e photo: 'assets/img/equipe/nome.jpg', retrato 4:5) e apague `ilustrativo`.
-const slot = (area, pt, en, fr) => ({
-  ilustrativo: true, area, name: L('Nome do membro', 'Member name', 'Nom du membre'),
-  role: L(`Diretor(a) de ${pt}`, `Head of ${en}`, `Responsable ${fr}`),
-});
+// Membros (fonte: "Planilha Membros Setores 26.2").
+// `areas`: ids das áreas acima (uma pessoa pode estar em mais de uma).
+// `role`: só quando há cargo; sem ele, o card mostra o nome da área.
+// Para foto: acrescente  photo: 'assets/img/equipe/ensaio/ensaio-XXX.jpg'
+const P = L('Presidente', 'President', 'Président·e');
+const VP = L('Vice-presidente', 'Vice-president', 'Vice-président·e');
+const m = (name, areas, role) => ({ name, areas, role });
 export const team = [
-  slot('adm', 'Administração', 'Administration', 'administration'),
-  slot('projetos', 'Projetos', 'Projects', 'projets'),
-  slot('comercial', 'Comercial', 'Sales', 'commercial'),
-  slot('marketing', 'Marketing', 'Marketing', 'marketing'),
-  slot('inovacao', 'Inovação', 'Innovation', 'innovation'),
-  slot('financeiro', 'Financeiro', 'Finance', 'finance'),
-  slot('rh', 'RH', 'HR', 'RH'),
+  m('Sol Lucas', ['adm'], P),
+  m('Mariana Matta', ['adm'], VP),
+  m('Ana Júlia Lacerda', ['adm'], VP),
+  m('Mariana Remigi', ['adm']),
+  m('Daniel Nascimento', ['financeiro'], L('Diretor financeiro', 'Finance director', 'Directeur financier')),
+  m('Gabriella Micelli', ['comercial']),
+  m('Luan Moreira', ['comercial', 'inovacao']),
+  m('Gustavo Mattar', ['comercial']),
+  m('Letícia Laguardia', ['comercial']),
+  m('Fernando Silveira', ['comercial']),
+  m('Ricardo Pinto', ['comercial']),
+  m('Vitor Azevedo', ['comercial']),
+  m('Karina Rigamonte', ['inovacao']),
+  m('Antônio Neto', ['inovacao']),
+  m('Murilo Stock', ['inovacao']),
+  m('Catarina Quintão', ['projetos']),
+  m('Rebeca Ferreira', ['projetos']),
+  m('Beatriz Andrade', ['projetos']),
+  m('Sophia Tavares', ['projetos']),
+  m('Luiza Neves', ['projetos']),
+  m('André Gustavo', ['projetos']),
+  m('Arthur Menezes', ['marketing']),
+  m('Elise Marty', ['marketing']),
+  m('Anna Clara Baía', ['marketing']),
+  m('Maurício', ['marketing']),
+  m('Marina Benício', ['marketing']),
+  m('Pérola', ['marketing']),
+  m('Laura Ataíde', ['marketing']),
+  m('Ana Victoria Manini', ['marketing']),
+  m('Catarina Assis', ['marketing']),
+  m('André Cabral', ['rh']),
+  m('Vitória Assis', ['rh']),
+  m('Laís Soares', ['rh']),
+  m('Pedro Donato', ['rh']),
+  m('Rafael Manhães', ['rh']),
+  m('Clara Scheffer', ['rh']),
+  m('Marina Jaber', ['rh']),
+  m('Felipe Santos', ['rh']),
 ];
 
 export const areas = L(

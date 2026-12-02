@@ -80,7 +80,7 @@
   });
 
   /* ----------------------------------------------- entradas ao rolar -- */
-  const fadeTargets = $$('.head__lead, .about__photo--slot, .svc__row, .case, .diag__body, .people__group, .quote, .post, .reason, .spec__block, .faq__list, .net__side');
+  const fadeTargets = $$('.head__lead, .about__title, .about__lead, .mvv__item, .stats__h, .about__photo--slot, .svc__row, .case, .diag__body, .people__group, .quote, .post, .reason, .spec__block, .faq__list, .net__side');
   fadeTargets.forEach(el => el.classList.add('rv'));
   const ioTargets = [...splitTargets, ...fadeTargets, ...$$('.photo, .stats, .net')];
   if ('IntersectionObserver' in window) {
@@ -107,7 +107,9 @@
   const panel = $('.panel');
   const panIn = panel ? $('.panel__in', panel) : null;
   const strokes = panel ? $$('.draw', panel).map(el => ({ el, x: +el.dataset.x || 0, done: false })) : [];
-  const panMQ = matchMedia('(max-width: 1079px)');
+  const panMQ = matchMedia('(max-width: 1349px)');
+  const skySvg = panel ? $('.skyline', panel) : null;
+  const SKY_W = skySvg && skySvg.viewBox.baseVal ? skySvg.viewBox.baseVal.width : 2000;
   let panSeen = false;
   function pan() {
     if (!panIn) return;
@@ -122,7 +124,7 @@
       off = clamp(scrollY / range, 0, 1) * over;
       panIn.style.transform = `translate3d(${(-off).toFixed(1)}px, 0, 0)`;
     }
-    const edge = reduce ? Infinity : (off + pw) / (iw / 1600) + 40;   // em unidades do desenho
+    const edge = reduce ? Infinity : (off + pw) / (iw / SKY_W) + 40;   // em unidades do desenho
     strokes.forEach(st => { if (!st.done && st.x <= edge) { st.el.classList.add('is-go'); st.done = true; } });
   }
   if (panel) {
@@ -295,7 +297,7 @@
       btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === id)));
       nameEl.textContent = a.name;
       textEl.textContent = a.text;
-      people.forEach(p => { p.hidden = !(id === 'all' || p.dataset.area === id); p.classList.remove('is-enter'); });
+      people.forEach(p => { p.hidden = !(id === 'all' || p.dataset.area.split(' ').includes(id)); p.classList.remove('is-enter'); });
       info.classList.remove('is-new');
       info.offsetHeight; // reflow: reinicia a animação
       info.classList.add('is-new');

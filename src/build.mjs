@@ -72,7 +72,7 @@ ${FINAL ? '' : `<p class="draftbar">${t(
 <header class="hdr" data-hdr>
   <div class="wrap hdr__in">
     <a class="brand" href="${x.rel(routes.home[lang])}" aria-label="${C.site.name}">
-      ${mark}<span class="brand__full">SKEMA Consultoria Júnior</span><span class="brand__short" aria-hidden="true">SKJR</span>
+      ${mark}<span class="brand__full">SKEMA Consultoria Jr</span><span class="brand__short" aria-hidden="true">SKEMA Jr</span>
     </a>
     <nav class="nav" id="nav" aria-label="${t('Principal', 'Main', 'Principale')}">
       <ul class="nav__list">
@@ -96,11 +96,12 @@ function footer(x) {
 <footer class="ftr">
   <div class="wrap ftr__in">
     <div class="ftr__brand">
-      <p class="ftr__name">${mark} ${C.site.name}</p>
+      <p class="ftr__name">${mark}<span>SKEMA Consultoria Jr</span></p>
       <p>${t(
-        'Antena brasileira da SKEMA Conseil. Empresa júnior da SKEMA Business School em Belo Horizonte.',
-        'Brazilian branch of SKEMA Conseil. The junior enterprise of SKEMA Business School in Belo Horizonte.',
-        'Antenne brésilienne de SKEMA Conseil. La Junior-Entreprise de SKEMA Business School à Belo Horizonte.')}</p>
+        'Consultoria empresarial júnior de Belo Horizonte, afiliada à SKEMA Business School.',
+        'A junior business consultancy in Belo Horizonte, affiliated with SKEMA Business School.',
+        'Junior-Entreprise de conseil à Belo Horizonte, affiliée à SKEMA Business School.')}</p>
+      <p class="ftr__motto">Working local. Thinking global.</p>
     </div>
     <nav aria-label="${t('Rodapé', 'Footer', 'Pied de page')}">
       <ul class="ftr__list">
@@ -111,13 +112,14 @@ function footer(x) {
       <li><a href="${href('home', '#contato')}">${t('Solicitar diagnóstico', 'Request a diagnosis', 'Demander un diagnostic')}</a></li>
       <li><a href="${href('join')}">${t('Faça parte', 'Join us', 'Nous rejoindre')}</a></li>
       <li><a href="mailto:${C.site.email}">${C.site.email}</a></li>
-      <li><a href="${C.site.instagram}" rel="noopener">Instagram</a></li>
-      ${C.site.linkedin ? `<li><a href="${C.site.linkedin}" rel="noopener">LinkedIn</a></li>` : ''}
+      <li><a href="${wa(t('Olá! Quero falar sobre um projeto com a SKJR.', 'Hello! I would like to talk about a project with SKJR.', 'Bonjour ! Je souhaite parler d’un projet avec SKJR.'))}" rel="noopener" target="_blank">WhatsApp ${C.site.whatsappLabel}</a></li>
+      <li><a href="${C.site.instagram}" rel="noopener" target="_blank">Instagram ${C.site.instagramHandle}</a></li>
+      ${C.site.linkedin ? `<li><a href="${C.site.linkedin}" rel="noopener" target="_blank">LinkedIn</a></li>` : ''}
     </ul>
   </div>
   <div class="wrap ftr__base">
     <p>© ${C.site.year} ${C.site.name}</p>
-    <p>Belo Horizonte, Minas Gerais</p>
+    <p>${C.site.address}</p>
   </div>
 </footer>
 <a class="wa" href="${wa(t('Olá! Quero falar sobre um projeto com a SKJR.', 'Hello! I would like to talk about a project with SKJR.', 'Bonjour ! Je souhaite parler d’un projet avec SKJR.'))}" rel="noopener" target="_blank">
@@ -170,11 +172,11 @@ function ctaBand(x, query = '') {
   return `
 <section class="band">
   <div class="wrap band__in">
-    <h2 class="band__title">${t('Qual o seu desafio?', 'What is your challenge?', 'Quel est votre défi ?')}</h2>
+    <h2 class="band__title">${t('Tem um desafio?', 'Got a challenge?', 'Un défi à relever ?')}</h2>
     <div>
-      <p>${t('Respondemos em até 24h e enviamos a proposta em até 48h depois do diagnóstico.',
-        'We reply within 24h and send the proposal within 48h of the diagnosis.',
-        'Nous répondons sous 24 h et envoyons la proposition sous 48 h après le diagnostic.')}</p>
+      <p>${t('Vamos transformar problemas em oportunidades. Respondemos em até 24h e enviamos a proposta em até 48h depois do diagnóstico.',
+        'Let’s turn problems into opportunities. We reply within 24h and send the proposal within 48h of the diagnosis.',
+        'Transformons les problèmes en opportunités. Nous répondons sous 24 h et envoyons la proposition sous 48 h après le diagnostic.')}</p>
       <a class="btn btn--inv" href="${href('home', '#contato', query)}">${t('Solicitar diagnóstico', 'Request a diagnosis', 'Demander un diagnostic')}</a>
     </div>
   </div>
@@ -184,8 +186,12 @@ function ctaBand(x, query = '') {
 // ------------------------------------------------------------------- home ----
 function home(x) {
   const { t, href, tag, lang } = x;
-  const words = [t(C.pillars.research), t(C.pillars.strategy), t(C.pillars.marketing)];
-  const cities = C.antennas.map(a => t(a.city));
+  const words = [t(C.pillars.strategy), t(C.pillars.marketing), t(C.pillars.data)];
+  const city = id => t(C.antennas.find(a => a.id === id).city);
+  const cities = {
+    bh: city('bh'), lille: city('lille'), paris: 'Paris', sophia: city('sophia'), raleigh: city('raleigh'),
+    dubai: city('dubai'), china: `${city('suzhou')} · ${city('nanjing')}`, stellenbosch: city('stellenbosch'),
+  };
   const manifesto = t(C.manifesto);
 
   return `
@@ -196,9 +202,9 @@ function home(x) {
     <p class="hero__seal">${t('A única empresa júnior internacional do Brasil', 'Brazil’s only international junior enterprise', 'La seule Junior-Entreprise internationale du Brésil')}</p>
     <h1 class="hero__title">
       <span class="sr-only">${t(
-        'Pesquisa, estratégia e marketing que geram resultado para o seu negócio.',
-        'Research, strategy and marketing that deliver results for your business.',
-        'Études, stratégie et marketing au service des résultats de votre entreprise.')}</span>
+        'Estratégia, marketing e dados que geram resultado para o seu negócio.',
+        'Strategy, marketing and data that deliver results for your business.',
+        'Stratégie, marketing et données au service des résultats de votre entreprise.')}</span>
       <span aria-hidden="true">
         <span class="hl hl--rot"><span class="rot" data-rot>${words.map((w, i) => `<span class="rot__w${i ? '' : ' is-on'}">${w}</span>`).join('')}</span></span>
         ${t('que gera resultado<br>para o seu negócio.', 'that delivers results<br>for your business.', 'au service des résultats<br>de votre entreprise.')
@@ -207,9 +213,9 @@ function home(x) {
     </h1>
     <div class="hero__side">
       <p class="hero__sub">${t(
-        'Padrão global, raízes mineiras. Somos estudantes da SKEMA Business School em Belo Horizonte, com o método de uma rede presente em quatro continentes.',
-        'Global standards, roots in Minas Gerais. We are SKEMA Business School students in Belo Horizonte, working with the method of a network present on four continents.',
-        'Standards mondiaux, racines du Minas Gerais. Nous sommes des étudiants de SKEMA Business School à Belo Horizonte, avec la méthode d’un réseau présent sur quatre continents.')}</p>
+        'Consultoria empresarial júnior de Belo Horizonte, afiliada à SKEMA Business School. <strong>Padrão global, raízes mineiras</strong>, com foco total no cliente.',
+        'A junior business consultancy in Belo Horizonte, affiliated with SKEMA Business School. <strong>Global standards, roots in Minas Gerais</strong>, fully focused on the client.',
+        'Junior-Entreprise de conseil à Belo Horizonte, affiliée à SKEMA Business School. <strong>Standards mondiaux, racines du Minas Gerais</strong>, entièrement tournée vers le client.')}</p>
       <div class="hero__actions">
         <a class="btn" href="#contato">${t('Solicitar diagnóstico', 'Request a diagnosis', 'Demander un diagnostic')}</a>
         ${cases.length
@@ -220,9 +226,9 @@ function home(x) {
   </div>
   <div class="panel" tabindex="-1">
     <div class="panel__in">${skyline(t(
-      'Desenho em linha: a Igrejinha da Pampulha e a Praça da Liberdade, em Belo Horizonte, ao lado de Lille, Paris, Nice, Raleigh e Dubai.',
-      'Line drawing: the Pampulha church and Praça da Liberdade in Belo Horizonte, next to Lille, Paris, Nice, Raleigh and Dubai.',
-      'Dessin au trait : l’église de Pampulha et la Praça da Liberdade à Belo Horizonte, aux côtés de Lille, Paris, Nice, Raleigh et Dubaï.'), cities)}</div>
+      'Desenho em linha: a Igrejinha da Pampulha e a Praça da Liberdade, em Belo Horizonte, ao lado dos outros campi da SKEMA: Lille, Grand Paris, Sophia Antipolis, Raleigh, Dubai, Suzhou, Nanjing e Stellenbosch.',
+      'Line drawing: the Pampulha church and Praça da Liberdade in Belo Horizonte, next to the other SKEMA campuses: Lille, Grand Paris, Sophia Antipolis, Raleigh, Dubai, Suzhou, Nanjing and Stellenbosch.',
+      'Dessin au trait : l’église de Pampulha et la Praça da Liberdade à Belo Horizonte, aux côtés des autres campus SKEMA : Lille, Grand Paris, Sophia Antipolis, Raleigh, Dubaï, Suzhou, Nankin et Stellenbosch.'), cities)}</div>
   </div>
 </section>
 
@@ -230,7 +236,7 @@ function home(x) {
   <div class="wrap strip__in">
     <div class="strip__group">
       <p class="strip__label">${t('Fazemos parte de', 'We are part of', 'Nous faisons partie de')}</p>
-      <ul class="strip__list"><li>SKEMA Business School</li><li>SKEMA Conseil</li></ul>
+      <ul class="strip__list"><li>SKEMA Business School</li><li>${t('Rede de 9 campi', 'A network of 9 campuses', 'Un réseau de 9 campus')}</li></ul>
     </div>
     ${C.clients.length ? `<div class="strip__group">
       <p class="strip__label">${t('Quem já contratou', 'Who has hired us', 'Ils nous ont fait confiance')}</p>
@@ -249,16 +255,37 @@ function home(x) {
 
 <section class="sec about" id="sobre">
   <div class="wrap">
-    <h2 class="about__text">${t(
-      'Somos a antena brasileira da SKEMA Conseil, empresa júnior francesa fundada em 1969. Estudantes da SKEMA Business School, orientados por professores, resolvendo problemas reais de empresas mineiras.',
-      'We are the Brazilian branch of SKEMA Conseil, a French junior enterprise founded in 1969. SKEMA Business School students, mentored by faculty, solving real problems for companies in Minas Gerais.',
-      'Nous sommes l’antenne brésilienne de SKEMA Conseil, Junior-Entreprise française fondée en 1969. Des étudiants de SKEMA Business School, encadrés par leurs professeurs, au service des entreprises du Minas Gerais.')}</h2>
+    <div class="about__head">
+      <h2 class="about__title">${t(
+        'Somos estudantes. <strong>Pensamos como consultores.</strong>',
+        'We are students. <strong>We think like consultants.</strong>',
+        'Nous sommes étudiants. <strong>Nous pensons comme des consultants.</strong>')}</h2>
+      <p class="about__lead">${t(
+        'A SKEMA Consultoria Jr. é uma consultoria empresarial júnior de Belo Horizonte, afiliada à SKEMA Business School, dedicada a entregar qualidade e resultado com foco total no cliente. Somos uma consultoria brasileira dentro de uma rede global de campi.',
+        'SKEMA Consultoria Jr. is a junior business consultancy in Belo Horizonte, affiliated with SKEMA Business School, committed to quality and results with a total focus on the client. A Brazilian consultancy inside a global network of campuses.',
+        'SKEMA Consultoria Jr. est une Junior-Entreprise de conseil à Belo Horizonte, affiliée à SKEMA Business School, engagée pour la qualité et les résultats, entièrement tournée vers le client. Un cabinet brésilien au sein d’un réseau mondial de campus.')}</p>
+    </div>
+    <div class="mvv">
+      <div class="mvv__item">
+        <h3 class="mvv__h">${t('Missão', 'Mission', 'Mission')}</h3>
+        <p class="mvv__text">${t(C.mission)}</p>
+      </div>
+      <div class="mvv__item">
+        <h3 class="mvv__h">${t('Visão', 'Vision', 'Vision')}</h3>
+        <p class="mvv__text">${t(C.vision)}</p>
+      </div>
+      <div class="mvv__item mvv__item--values">
+        <h3 class="mvv__h">${t('Valores', 'Values', 'Valeurs')}</h3>
+        <ul class="values">${C.values.map(v => `<li>${t(v)}</li>`).join('')}</ul>
+      </div>
+    </div>
     ${C.teamPhoto
       ? teamFigure(x)
       : FINAL ? '' : `<figure class="about__photo about__photo--slot"><figcaption>${t(
         'Foto real da equipe em reunião ou com um cliente',
         'A real photo of the team in a meeting or with a client',
         'Une vraie photo de l’équipe en réunion ou avec un client')} <span class="tag-draft">${t('Ilustrativo', 'Illustrative', 'Illustratif')}</span></figcaption></figure>`}
+    <h3 class="stats__h">${t('Nosso impacto', 'Our impact', 'Notre impact')}</h3>
     <dl class="stats" style="--n:${stats.length}">
       ${stats.map(s => `<div class="stat"><dt class="stat__label">${t(s.label)} ${tag(s)}</dt><dd class="stat__value"><span>${t(s.value)}</span></dd></div>`).join('\n      ')}
     </dl>
@@ -268,7 +295,7 @@ function home(x) {
 <section class="sec sec--white" id="servicos">
   <div class="wrap">
     <div class="head">
-      <h2 class="head__title">${t('Cinco serviços, cada um com um resultado esperado', 'Five services, each with an expected result', 'Cinq services, chacun avec un résultat attendu')}</h2>
+      <h2 class="head__title">${t('O que fazemos: estratégia, marketing e dados', 'What we do: strategy, marketing and data', 'Ce que nous faisons : stratégie, marketing et données')}</h2>
       <p class="head__lead">${t(
         'Todo projeto termina em algo que você usa na segunda-feira: um relatório, um plano, um painel.',
         'Every project ends in something you can use on Monday: a report, a plan, a dashboard.',
@@ -307,11 +334,11 @@ function home(x) {
 ${cases.length ? `<section class="sec sec--white" id="cases">
   <div class="wrap">
     <div class="head">
-      <h2 class="head__title">${t('Resultado primeiro, história depois', 'Results first, story second', 'Le résultat d’abord, l’histoire ensuite')}</h2>
+      <h2 class="head__title">${t('Problemas reais. Soluções reais.', 'Real problems. Real solutions.', 'De vrais problèmes. De vraies solutions.')}</h2>
       <p class="head__lead">${t(
-        'Cada case começa pelo número que mudou no negócio do cliente.',
-        'Each case starts with the number that changed in the client’s business.',
-        'Chaque réalisation commence par le chiffre qui a changé chez le client.')}</p>
+        'Cada case começa pelo número que mudou no negócio do cliente. Só publicamos números que o cliente autorizou.',
+        'Each case starts with the number that changed in the client’s business. We only publish figures the client has approved.',
+        'Chaque réalisation commence par le chiffre qui a changé chez le client. Nous ne publions que les chiffres autorisés par le client.')}</p>
     </div>
     <ul class="cases">
     ${cases.map(c => caseCard(x, c)).join('\n    ')}
@@ -353,20 +380,20 @@ ${cases.length ? `<section class="sec sec--white" id="cases">
     <h2 class="sr-only">${t('Rede SKEMA', 'SKEMA network', 'Réseau SKEMA')}</h2>
     <p class="manifesto" data-manifesto>
       <span class="sr-only">${manifesto}</span>
-      <span aria-hidden="true">${manifesto.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')}</span>
+      <span aria-hidden="true">${manifesto.split(' ').map((w, i, a) => `<span class="w${i >= a.length - 4 ? ' is-teal' : ''}">${w}</span>`).join(' ')}</span>
     </p>
     <div class="net" data-net>
-      <div class="net__map">${worldMap(C.antennas, lang, t('Mapa das seis antenas da SKEMA Conseil', 'Map of the six SKEMA Conseil branches', 'Carte des six antennes de SKEMA Conseil'))}</div>
+      <div class="net__map">${worldMap(C.antennas, lang, t('Mapa dos nove campi da rede SKEMA', 'Map of the nine SKEMA campuses', 'Carte des neuf campus SKEMA'))}</div>
       <div class="net__side">
-        <h3 class="net__title">${t('As seis antenas da SKEMA Conseil', 'The six SKEMA Conseil branches', 'Les six antennes de SKEMA Conseil')}</h3>
+        <h3 class="net__title">${t('Os nove campi da rede SKEMA', 'The nine SKEMA campuses', 'Les neuf campus SKEMA')}</h3>
         <ul class="net__list">
           ${C.antennas.map(a => `<li><button type="button" class="ant${a.home ? ' is-on' : ''}" data-antenna="${a.id}" aria-pressed="${a.home ? 'true' : 'false'}">
             <span class="ant__city">${t(a.city)}</span>
-            <span class="ant__place">${t(a.country)}, ${t(a.continent)}${a.home ? ` <em>${t('nossa base', 'our base', 'notre base')}</em>` : ''}</span>
+            <span class="ant__place">${a.place ? `${a.place}, ` : ''}${t(a.country)}${a.home ? ` <em>${t('nossa base', 'our base', 'notre base')}</em>` : ''}</span>
             <span class="ant__time" data-tz="${a.tz}" title="${t('Hora local', 'Local time', 'Heure locale')}"></span>
           </button></li>`).join('\n          ')}
         </ul>
-        <p class="net__note">${t('Hora local em cada antena, agora.', 'Local time at each branch, right now.', 'Heure locale dans chaque antenne, en ce moment.')}</p>
+        <p class="net__note">${t('Hora local em cada campus, agora.', 'Local time at each campus, right now.', 'Heure locale sur chaque campus, en ce moment.')}</p>
       </div>
     </div>
   </div>
@@ -403,15 +430,22 @@ ${cases.length ? `<section class="sec sec--white" id="cases">
           <p class="area-info__text" data-area-text>${t('Cada projeto passa por várias áreas da SKJR:', 'Every project goes through several SKJR areas:', 'Chaque projet passe par plusieurs pôles de SKJR :')} ${t(C.areas)}.</p>
         </div>
         ${team.length ? `<ul class="people__list people__list--team" data-team-list>
-          ${team.map(m => `<li class="person" data-area="${m.area || ''}">
-            ${m.photo ? `<img class="person__ph" src="${x.rel(m.photo)}" alt="" loading="lazy">` : `<div class="person__ph person__ph--slot" aria-hidden="true">${t('foto', 'photo', 'photo')}</div>`}
-            <p class="person__name">${t(m.name)} ${tag(m)}</p>
-            <p class="person__role">${t(m.role)}</p>
-          </li>`).join('\n          ')}
+          ${team.map(m => {
+            const areas = m.areas || [m.area];
+            const role = m.role ? t(m.role) : areas.map(a => t(C.departments.find(d => d.id === a).name)).join(' · ');
+            const name = typeof m.name === 'string' ? m.name : t(m.name);
+            return `<li class="person" data-area="${areas.join(' ')}">
+            ${m.photo ? `<img class="person__ph" src="${x.rel(m.photo)}" alt="" loading="lazy">` : `<div class="person__ph" aria-hidden="true">${initials(name)}</div>`}
+            <p class="person__name">${name} ${tag(m)}</p>
+            <p class="person__role">${role}</p>
+          </li>`; }).join('\n          ')}
         </ul>` : ''}
       </div>
     </div>
   </div>
+  ${C.portraits.length ? `<div class="faces" aria-label="${t('Ensaio da equipe, novembro de 2026', 'Team photo shoot, November 2026', 'Séance photo de l’équipe, novembre 2026')}" role="img">
+    <div class="faces__track">${[0, 1].map(k => `<div class="faces__set"${k ? ' aria-hidden="true"' : ''}>${C.portraits.map(p => `<img src="${x.rel(p)}" alt="" loading="lazy" decoding="async" width="800" height="1200">`).join('')}</div>`).join('')}</div>
+  </div>` : ''}
 </section>
 
 ${testimonials.length ? `<section class="sec" id="depoimentos">
@@ -472,15 +506,17 @@ ${articles.length ? `<section class="sec${testimonials.length ? ' sec--white' : 
 <section class="sec contact" id="contato">
   <div class="wrap contact__in">
     <div class="contact__intro">
-      <h2 class="contact__title">${t('Qual o seu desafio?', 'What is your challenge?', 'Quel est votre défi ?')}</h2>
+      <h2 class="contact__title">${t('Tem um desafio?', 'Got a challenge?', 'Un défi à relever ?')}</h2>
+      <p class="contact__sub">${t('Vamos transformar problemas em oportunidades.', 'Let’s turn problems into opportunities.', 'Transformons les problèmes en opportunités.')}</p>
       <p class="head__lead">${t(
         'Conte em poucas linhas. Respondemos em até 24h e enviamos a proposta em até 48h depois do diagnóstico.',
         'Tell us in a few lines. We reply within 24h and send the proposal within 48h of the diagnosis.',
         'Racontez-le en quelques lignes. Nous répondons sous 24 h et envoyons la proposition sous 48 h après le diagnostic.')}</p>
       <ul class="contact__ways">
-        <li><a href="${wa(t('Olá! Quero falar sobre um projeto com a SKJR.', 'Hello! I would like to talk about a project with SKJR.', 'Bonjour ! Je souhaite parler d’un projet avec SKJR.'))}" rel="noopener" target="_blank">${icon.whatsapp}<span>WhatsApp</span></a></li>
+        <li><a href="${wa(t('Olá! Quero falar sobre um projeto com a SKJR.', 'Hello! I would like to talk about a project with SKJR.', 'Bonjour ! Je souhaite parler d’un projet avec SKJR.'))}" rel="noopener" target="_blank">${icon.whatsapp}<span>${C.site.whatsappLabel}</span></a></li>
         <li><a href="mailto:${C.site.email}">${icon.mail}<span>${C.site.email}</span></a></li>
         <li><a href="${C.site.instagram}" rel="noopener" target="_blank">${icon.instagram}<span>${C.site.instagramHandle}</span></a></li>
+        <li><span class="contact__addr">${icon.pin}<span>${C.site.address}</span></span></li>
       </ul>
       ${!FINAL && C.site.contatosProvisorios ? `<p><span class="tag-draft">${t('Contatos provisórios', 'Placeholder contacts', 'Coordonnées provisoires')}</span></p>` : ''}
     </div>
@@ -683,9 +719,10 @@ function layout(x, { title, description, body }) {
   const abs = l => (C.site.url ? `${C.site.url}/${routes[key][l].replace(/index\.html$/, '')}` : '');
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'ProfessionalService', name: C.site.name, alternateName: C.site.short,
-    description, email: C.site.email, areaServed: 'Belo Horizonte, MG',
-    address: { '@type': 'PostalAddress', addressLocality: 'Belo Horizonte', addressRegion: 'MG', addressCountry: 'BR' },
-    parentOrganization: { '@type': 'Organization', name: 'SKEMA Conseil' },
+    description, email: C.site.email, telephone: '+' + C.site.whatsapp, areaServed: 'Belo Horizonte, MG',
+    address: { '@type': 'PostalAddress', streetAddress: 'Av. do Contorno, 5456', addressLocality: 'Belo Horizonte', addressRegion: 'MG', addressCountry: 'BR' },
+    parentOrganization: { '@type': 'CollegeOrUniversity', name: 'SKEMA Business School' },
+    sameAs: [C.site.instagram, C.site.linkedin].filter(Boolean),
     ...(C.site.url ? { url: C.site.url } : {}),
   };
   return `<!doctype html>
@@ -696,7 +733,7 @@ function layout(x, { title, description, body }) {
 <script>document.documentElement.classList.add('js')</script>
 <title>${title}</title>
 <meta name="description" content="${description}">
-<meta name="theme-color" content="#1E3FBD">
+<meta name="theme-color" content="#1D2A61">
 ${FINAL ? '' : '<meta name="robots" content="noindex">'}
 ${C.site.url ? `<link rel="canonical" href="${abs(lang)}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${abs(l)}">`).join('\n')}
@@ -709,7 +746,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${abs(l
 <link rel="icon" href="${asset('img/favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${asset('css/style.css')}?v=${V.css}">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
@@ -736,12 +773,12 @@ for (const lang of LANGS) {
   let x = context(lang, 'home');
   const t = x.t;
   out(x.file, layout(x, {
-    title: t('SKEMA Consultoria Júnior | Pesquisa, estratégia e marketing em Belo Horizonte',
-      'SKEMA Consultoria Júnior | Research, strategy and marketing in Belo Horizonte',
-      'SKEMA Consultoria Júnior | Études, stratégie et marketing à Belo Horizonte'),
-    description: t('A única empresa júnior internacional do Brasil. Pesquisa de mercado, cliente oculto, gestão, marketing e identidade visual para empresas de Belo Horizonte.',
-      'Brazil’s only international junior enterprise. Market research, mystery shopping, management, marketing and visual identity for companies in Belo Horizonte.',
-      'La seule Junior-Entreprise internationale du Brésil. Études de marché, client mystère, gestion, marketing et identité visuelle pour les entreprises de Belo Horizonte.'),
+    title: t('SKEMA Consultoria Jr. | Consultoria Estratégica',
+      'SKEMA Consultoria Jr. | Strategy Consulting',
+      'SKEMA Consultoria Jr. | Conseil en stratégie'),
+    description: t('Soluções de consultoria desenvolvidas por estudantes da SKEMA Business School para desafios reais de negócios, em Belo Horizonte.',
+      'Consulting solutions built by SKEMA Business School students for real business challenges, in Belo Horizonte.',
+      'Des solutions de conseil conçues par des étudiants de SKEMA Business School pour de vrais défis d’entreprise, à Belo Horizonte.'),
     body: home(x),
   }));
   count++;
