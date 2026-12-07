@@ -59,7 +59,7 @@ export const values = [
 // -----------------------------------------------------------------------------
 export const stats = [
   { ilustrativo: true, value: L('00', '00', '00'), label: L('projetos entregues', 'projects delivered', 'projets livrés') },
-  { value: L('35', '35', '35'), label: L('consultores no time', 'consultants on the team', 'consultants dans l’équipe') },
+  { value: L('36', '36', '36'), label: L('consultores no time', 'consultants on the team', 'consultants dans l’équipe') },
   { value: L('9,0', '9.0', '9,0'), label: L('NPS dos nossos clientes', 'NPS from our clients', 'NPS de nos clients') },
   { value: L('9', '9', '9'), label: L('campi da rede SKEMA em 5 continentes', 'SKEMA campuses on 5 continents', 'campus du réseau SKEMA sur 5 continents') },
 ];
@@ -452,11 +452,12 @@ export const team = [
   m('Clara Scheffer', ['rh']),
   m('Marina Jaber', ['rh']),
   m('Felipe Santos', ['rh']),
+  m('Bernardo', ['rh']),                     // falta o sobrenome
 ];
 
 // Foto de cada pessoa: número da foto no ensaio (Skema-N.jpg).
 // Identificação feita pela equipe, na ordem da pasta (pessoas 1 a 33).
-// Sem nome ainda: pessoa 18 (foto 280) e pessoa 30 (foto 431).
+// Sem nome ainda: pessoa 18 (foto 280).
 const PHOTO = {
   'Ana Victoria Manini': 2, 'Gabriella Micelli': 13, 'Letícia Laguardia': 24, 'Beatriz Andrade': 45,
   'Luiza Neves': 60, 'Sophia Tavares': 77, 'Pérola Silva': 92, 'Laura Ataíde': 110, 'Vitória Assis': 211,
@@ -465,7 +466,7 @@ const PHOTO = {
   'Mariana Matta': 308, 'Daniel Nascimento': 322, 'André Cabral': 333, 'Vitor Azevedo': 345,
   'Maurício': 357, 'Murilo Stock': 364, 'Gustavo Mattar': 377, 'Pedro Donato': 390,
   'Antônio Neto': 404,   // identificado como "Antonio Nogueira"
-  'Fernando Silveira': 418, 'Ricardo Pinto': 444, 'Felipe Santos': 457, 'Luan Moreira': 471,
+  'Fernando Silveira': 418, 'Ricardo Pinto': 444, 'Felipe Santos': 457, 'Bernardo': 431, 'Luan Moreira': 471,
   // Fotos que não estão na seleção do ensaio: caminho do arquivo em vez do número.
   'Marina Jaber': 'assets/img/equipe/marina-jaber.webp',
 };
