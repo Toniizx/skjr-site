@@ -113,6 +113,7 @@ function footer(x) {
       <li><a href="${href('join')}">${t('Faça parte', 'Join us', 'Nous rejoindre')}</a></li>
       <li><a href="mailto:${C.site.email}">${C.site.email}</a></li>
       <li><a href="${wa(t('Olá! Quero falar sobre um projeto com a SKJR.', 'Hello! I would like to talk about a project with SKJR.', 'Bonjour ! Je souhaite parler d’un projet avec SKJR.'))}" rel="noopener" target="_blank">WhatsApp ${C.site.whatsappLabel}</a></li>
+      ${C.site.phone ? `<li><a href="tel:+${C.site.phone}">${t('Telefone', 'Phone', 'Téléphone')} ${C.site.phoneLabel}</a></li>` : ''}
       <li><a href="${C.site.instagram}" rel="noopener" target="_blank">Instagram ${C.site.instagramHandle}</a></li>
       ${C.site.linkedin ? `<li><a href="${C.site.linkedin}" rel="noopener" target="_blank">LinkedIn</a></li>` : ''}
     </ul>
@@ -510,6 +511,7 @@ ${articles.length ? `<section class="sec${testimonials.length ? ' sec--white' : 
         'Racontez-le en quelques lignes. Nous répondons sous 24 h et envoyons la proposition sous 48 h après le diagnostic.')}</p>
       <ul class="contact__ways">
         <li><a href="${wa(t('Olá! Quero falar sobre um projeto com a SKJR.', 'Hello! I would like to talk about a project with SKJR.', 'Bonjour ! Je souhaite parler d’un projet avec SKJR.'))}" rel="noopener" target="_blank">${icon.whatsapp}<span>${C.site.whatsappLabel}</span></a></li>
+        ${C.site.phone ? `<li><a href="tel:+${C.site.phone}" aria-label="${t('Telefone', 'Phone', 'Téléphone')} ${C.site.phoneLabel}">${icon.phone}<span>${C.site.phoneLabel}</span></a></li>` : ''}
         <li><a href="mailto:${C.site.email}">${icon.mail}<span>${C.site.email}</span></a></li>
         <li><a href="${C.site.instagram}" rel="noopener" target="_blank">${icon.instagram}<span>${C.site.instagramHandle}</span></a></li>
         <li><span class="contact__addr">${icon.pin}<span>${C.site.address}</span></span></li>

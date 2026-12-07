@@ -22,6 +22,8 @@ export const site = {
   email: 'skemaconsultoriajr@gmail.com',
   whatsapp: '5531982236684',                 // só números, com 55 + DDD
   whatsappLabel: '(31) 98223-6684',
+  phone: '553172710567',                     // telefone para ligação: só números, com 55 + DDD
+  phoneLabel: '(31) 7271-0567',
   instagram: 'https://www.instagram.com/skemaconsultoriajr/',
   instagramHandle: '@skemaconsultoriajr',
   linkedin: '',                              // link da página "SKEMA Consultoria Júnior" no LinkedIn (falta o endereço)
@@ -57,7 +59,7 @@ export const values = [
 // -----------------------------------------------------------------------------
 export const stats = [
   { ilustrativo: true, value: L('00', '00', '00'), label: L('projetos entregues', 'projects delivered', 'projets livrés') },
-  { value: L('36', '36', '36'), label: L('consultores no time', 'consultants on the team', 'consultants dans l’équipe') },
+  { value: L('35', '35', '35'), label: L('consultores no time', 'consultants on the team', 'consultants dans l’équipe') },
   { value: L('9,0', '9.0', '9,0'), label: L('NPS dos nossos clientes', 'NPS from our clients', 'NPS de nos clients') },
   { value: L('9', '9', '9'), label: L('campi da rede SKEMA em 5 continentes', 'SKEMA campuses on 5 continents', 'campus du réseau SKEMA sur 5 continents') },
 ];
@@ -418,7 +420,6 @@ export const team = [
   m('Sol Lucas', ['adm'], P),
   m('Mariana Matta', ['adm'], VP),
   m('Ana Júlia Lacerda', ['adm'], VP),
-  m('Mariana Remigi', ['adm']),
   m('Daniel Nascimento', ['financeiro'], L('Diretor financeiro', 'Finance director', 'Directeur financier')),
   m('Gabriella Micelli', ['comercial']),
   m('Luan Moreira', ['comercial', 'inovacao']),
@@ -455,11 +456,11 @@ export const team = [
 
 // Foto de cada pessoa: número da foto no ensaio (Skema-N.jpg).
 // Identificação feita pela equipe, na ordem da pasta (pessoas 1 a 33).
-// Sem nome ainda: pessoa 12 (foto 180), pessoa 18 (foto 280) e pessoa 30 (foto 431).
+// Sem nome ainda: pessoa 18 (foto 280) e pessoa 30 (foto 431).
 const PHOTO = {
   'Ana Victoria Manini': 2, 'Gabriella Micelli': 13, 'Letícia Laguardia': 24, 'Beatriz Andrade': 45,
-  'Luiza Neves': 60, 'Sophia Tavares': 77, 'Pérola Silva': 92, 'Laura Ataíde': 110, 'Vitória Assis': 120,
-  'Marina Benício': 134, 'Clara Scheffer': 150, 'Karina Rigamonte': 194, 'Catarina Assis': 211,
+  'Luiza Neves': 60, 'Sophia Tavares': 77, 'Pérola Silva': 92, 'Laura Ataíde': 110, 'Vitória Assis': 211,
+  'Marina Benício': 134, 'Clara Scheffer': 150, 'Karina Rigamonte': 194, 'Catarina Assis': 120, 'Laís Soares': 180,
   'Rebeca Ferreira': 221, 'Catarina Quintão': 241, 'Sol Lucas': 263, 'Ana Júlia Lacerda': 295,
   'Mariana Matta': 308, 'Daniel Nascimento': 322, 'André Cabral': 333, 'Vitor Azevedo': 345,
   'Maurício': 357, 'Murilo Stock': 364, 'Gustavo Mattar': 377, 'Pedro Donato': 390,
