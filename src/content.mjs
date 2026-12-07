@@ -466,9 +466,13 @@ const PHOTO = {
   'Maurício': 357, 'Murilo Stock': 364, 'Gustavo Mattar': 377, 'Pedro Donato': 390,
   'Antônio Neto': 404,   // identificado como "Antonio Nogueira"
   'Fernando Silveira': 418, 'Ricardo Pinto': 444, 'Felipe Santos': 457, 'Luan Moreira': 471,
+  // Fotos que não estão na seleção do ensaio: caminho do arquivo em vez do número.
+  'Marina Jaber': 'assets/img/equipe/marina-jaber.webp',
 };
 for (const p of team) {
-  if (PHOTO[p.name]) p.photo = `assets/img/equipe/ensaio/ensaio-${String(PHOTO[p.name]).padStart(3, '0')}.jpg`;
+  const f = PHOTO[p.name];
+  if (typeof f === 'number') p.photo = `assets/img/equipe/ensaio/ensaio-${String(f).padStart(3, '0')}.jpg`;
+  else if (f) p.photo = f;
 }
 
 export const areas = L(
