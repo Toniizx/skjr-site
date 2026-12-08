@@ -469,6 +469,8 @@ const PHOTO = {
   'Fernando Silveira': 418, 'Ricardo Pinto': 444, 'Felipe Santos': 457, 'Bernardo': 431, 'Luan Moreira': 471,
   // Fotos que não estão na seleção do ensaio: caminho do arquivo em vez do número.
   'Marina Jaber': 'assets/img/equipe/marina-jaber.webp',
+  'Rafael Manhães': 'assets/img/equipe/rafael-manhaes.webp',
+  'André Gustavo': 'assets/img/equipe/andre-gustavo.webp',
 };
 for (const p of team) {
   const f = PHOTO[p.name];

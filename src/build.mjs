@@ -200,28 +200,27 @@ function home(x) {
 
 <section class="hero">
   <div class="wrap hero__in">
-    <p class="hero__seal">${t('A única empresa júnior internacional do Brasil', 'Brazil’s only international junior enterprise', 'La seule Junior-Entreprise internationale du Brésil')}</p>
     <h1 class="hero__title">
       <span class="sr-only">${t(
-        'Estratégia, marketing e dados que geram resultado para o seu negócio.',
-        'Strategy, marketing and data that deliver results for your business.',
-        'Stratégie, marketing et données au service des résultats de votre entreprise.')}</span>
+        'Estratégia, marketing e dados para empresas que querem crescer com método.',
+        'Strategy, marketing and data for businesses ready to grow with a plan.',
+        'Stratégie, marketing et données pour les entreprises qui veulent grandir avec méthode.')}</span>
       <span aria-hidden="true">
         <span class="hl hl--rot"><span class="rot" data-rot>${words.map((w, i) => `<span class="rot__w${i ? '' : ' is-on'}">${w}</span>`).join('')}</span></span>
-        ${t('que gera resultado<br>para o seu negócio.', 'that delivers results<br>for your business.', 'au service des résultats<br>de votre entreprise.')
+        ${t('para empresas que querem<br>crescer com método.', 'for businesses ready<br>to grow with a plan.', 'pour les entreprises qui veulent<br>grandir avec méthode.')
           .split('<br>').map(line => `<span class="hl"><span>${line}</span></span>`).join('\n        ')}
       </span>
     </h1>
     <div class="hero__side">
       <p class="hero__sub">${t(
-        'Consultoria empresarial júnior de Belo Horizonte, afiliada à SKEMA Business School. <strong>Padrão global, raízes mineiras</strong>, com foco total no cliente.',
-        'A junior business consultancy in Belo Horizonte, affiliated with SKEMA Business School. <strong>Global standards, roots in Minas Gerais</strong>, fully focused on the client.',
-        'Junior-Entreprise de conseil à Belo Horizonte, affiliée à SKEMA Business School. <strong>Standards mondiaux, racines du Minas Gerais</strong>, entièrement tournée vers le client.')}</p>
+        'A única empresa júnior internacional do Brasil: estudantes da SKEMA Business School em projetos reais, com mentoria de professores.',
+        'Brazil’s only international junior enterprise: SKEMA Business School students on real projects, mentored by faculty.',
+        'La seule Junior-Entreprise internationale du Brésil : des étudiants de SKEMA Business School sur des projets réels, encadrés par leurs professeurs.')}</p>
       <div class="hero__actions">
         <a class="btn" href="#contato">${t('Solicitar diagnóstico', 'Request a diagnosis', 'Demander un diagnostic')}</a>
         ${cases.length
-          ? `<a class="btn btn--ghost" href="#cases">${t('Ver cases', 'See case studies', 'Voir les réalisations')}</a>`
-          : `<a class="btn btn--ghost" href="#servicos">${t('Ver serviços', 'See services', 'Voir les services')}</a>`}
+          ? `<a class="hero__more" href="#cases">${t('Ver cases', 'See case studies', 'Voir les réalisations')}${icon.arrow}</a>`
+          : `<a class="hero__more" href="#servicos">${t('Ver serviços', 'See services', 'Voir les services')}${icon.arrow}</a>`}
       </div>
     </div>
   </div>
